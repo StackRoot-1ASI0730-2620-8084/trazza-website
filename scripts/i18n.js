@@ -6,7 +6,7 @@
         
         'meta.title': 'Trazza – Fletes de retorno para Lima',
         'meta.description': 'Trazza conecta a transportistas que regresan con espacio libre con pequeñas y medianas empresas que necesitan enviar mercadería por Lima.',
-
+        'meta.keywords': 'fletes vacíos Lima, transporte de carga terrestre, matchmaking logístico, optimización de rutas, transportistas independientes, envíos para pymes, trazabilidad GPS',
         
         'logo.home': 'Inicio de Trazza',
         'nav.how': 'Cómo funciona',
@@ -165,7 +165,6 @@
         'footer.legal': 'Legal',
         'footer.terms': 'Términos y condiciones',
         'footer.privacy': 'Política de privacidad',
-        'footer.complaints': 'Libro de reclamaciones',
         'footer.contact': 'Contacto',
         'footer.copy': '&copy; 2026 StackRoot · Trazza<span class="desktop-only">. Todos los derechos reservados.</span>',
 
