@@ -78,18 +78,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    
-    const videoBox = document.querySelector('.video-box');
-    if (videoBox) {
+
+    document.querySelectorAll('.video-box').forEach((videoBox) => {
         videoBox.addEventListener('click', () => {
             const src = videoBox.dataset.videoSrc;
             if (!src || videoBox.querySelector('iframe')) return;
             const iframe = document.createElement('iframe');
             iframe.src = `${src}${src.includes('?') ? '&' : '?'}autoplay=1`;
-            iframe.title = 'Trazza – About the product';
+            iframe.title = videoBox.dataset.videoTitle || 'Trazza – About the product';
             iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
             iframe.allowFullscreen = true;
             videoBox.appendChild(iframe);
         });
-    }
+    });
 });
