@@ -160,6 +160,10 @@
         'video.title': 'Mira Trazza en acción',
         'video.play': 'Reproducir el video sobre el producto',
         'video.caption': 'Video sobre el producto',
+        'team.eyebrow': 'SOBRE EL EQUIPO',
+        'team.title': 'Conoce al equipo detrás de Trazza',
+        'team.play': 'Reproducir el video sobre el equipo',
+        'team.caption': 'Video sobre el equipo',
         
         'final.title': 'Llena tu viaje de retorno o envía tu mercadería hoy',
         'final.sub': 'Crea tu cuenta gratis en minutos.',
