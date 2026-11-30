@@ -1,12 +1,17 @@
 (function () {
     const STORAGE_KEY = 'trazza-lang';
-    const SUPPORTED = ['en', 'es'];
+    // English (United States) is the default; Latin American Spanish is the alternative.
+    const DEFAULT_LANG = 'en-US';
+    const SUPPORTED = ['en-US', 'es-419'];
+    // Short codes from older links (?lang=es) or saved preferences keep working.
+    const ALIASES = { en: 'en-US', es: 'es-419' };
+    const normalize = (lang) => ALIASES[lang] || lang;
 
     const es = {
         
         'meta.title': 'Trazza – Fletes de retorno para Lima',
         'meta.description': 'Trazza conecta a transportistas que regresan con espacio libre con pequeñas y medianas empresas que necesitan enviar mercadería por Lima.',
-
+        'meta.keywords': 'fletes vacíos Lima, transporte de carga terrestre, matchmaking logístico, optimización de rutas, transportistas independientes, envíos para pymes, trazabilidad GPS',
         
         'logo.home': 'Inicio de Trazza',
         'nav.how': 'Cómo funciona',
@@ -165,7 +170,6 @@
         'footer.legal': 'Legal',
         'footer.terms': 'Términos y condiciones',
         'footer.privacy': 'Política de privacidad',
-        'footer.complaints': 'Libro de reclamaciones',
         'footer.contact': 'Contacto',
         'footer.copy': '&copy; 2026 StackRoot · Trazza<span class="desktop-only">. Todos los derechos reservados.</span>',
 
@@ -214,16 +218,17 @@
         return spec.split(';').map((pair) => pair.split(':').map((s) => s.trim())).filter((p) => p.length === 2 && p[0]);
     }
 
-    let currentLang = 'en';
+    let currentLang = DEFAULT_LANG;
 
     function t(key) {
-        if (currentLang === 'es' && es[key]) return es[key];
+        if (currentLang === 'es-419' && es[key]) return es[key];
         return english[key] || key;
     }
 
     function apply(lang) {
-        currentLang = SUPPORTED.includes(lang) ? lang : 'en';
-        const useEs = currentLang === 'es';
+        lang = normalize(lang);
+        currentLang = SUPPORTED.includes(lang) ? lang : DEFAULT_LANG;
+        const useEs = currentLang === 'es-419';
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
             const original = remember(el, 'text', el.textContent);
@@ -262,13 +267,13 @@
     }
 
     function initialLang() {
-        const fromUrl = new URLSearchParams(window.location.search).get('lang');
+        const fromUrl = normalize(new URLSearchParams(window.location.search).get('lang'));
         if (SUPPORTED.includes(fromUrl)) return fromUrl;
         try {
-            const saved = localStorage.getItem(STORAGE_KEY);
+            const saved = normalize(localStorage.getItem(STORAGE_KEY));
             if (SUPPORTED.includes(saved)) return saved;
         } catch (e) { /* storage blocked: ignore */ }
-        return 'en';
+        return DEFAULT_LANG;
     }
 
     function setLang(lang) {
